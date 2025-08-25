@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+    <title>Stay - Hotel </title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/17.0.2/umd/react.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/17.0.2/umd/react-dom.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/6.26.0/babel.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-building"></i> Stay
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#">Hotels</a></li>
+              
+                    <li class="nav-item"><a class="nav-link" href="#">Deals</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+                </ul>
+                <div class="d-flex">
+                    <button class="btn btn-outline-light me-2">Login</button>
+                    <button class="btn btn-light">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold">Find Your Perfect Stay</h1>
+            <p class="lead">Book hotels  in one place</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Search and Filters -->
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <div class="card search-card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="form-label">Destination</label>
+                                    <input type="text" class="form-control" placeholder="Enter city or location">
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label class="form-label">Check In</label>
+                                    <input type="date" class="form-control">
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label class="form-label">Check Out</label>
+                                    <input type="date" class="form-control">
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label class="form-label">Guests</label>
+                                    <select class="form-select">
+                                        <option>1 Guest</option>
+                                        <option>2 Guests</option>
+                                        <option>3 Guests</option>
+                                        <option>4+ Guests</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-2 d-flex align-items-end">
+                                <button class="btn btn-primary w-100">Search</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Filters Sidebar -->
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Filters</h5>
+                        
+                        <h6 class="mt-4">Price Range</h6>
+                        <input type="range" class="form-range" min="0" max="1000" step="10">
+                        <div class="d-flex justify-content-between">
+                            <span>$0</span>
+                            <span>$1000</span>
+                        </div>
+                        
+                        <h6 class="mt-4">Rating</h6>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="rating5">
+                            <label class="form-check-label" for="rating5">
+                                <span class="rating">★★★★★</span>
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="rating4">
+                            <label class="form-check-label" for="rating4">
+                                <span class="rating">★★★★☆</span> & Up
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="rating3">
+                            <label class="form-check-label" for="rating3">
+                                <span class="rating">★★★☆☆</span> & Up
+                            </label>
+                        </div>
+                        
+                        <h6 class="mt-4">Amenities</h6>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="wifi">
+                            <label class="form-check-label" for="wifi">Free WiFi</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="pool">
+                            <label class="form-check-label" for="pool">Swimming Pool</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="spa">
+                            <label class="form-check-label" for="spa">Spa</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="breakfast">
+                            <label class="form-check-label" for="breakfast">Breakfast Included</label>
+                        </div>
+                        
+                        <h6 class="mt-4">Property Type</h6>
+                        <div class="d-flex flex-wrap">
+                            <button class="btn btn-outline-primary filter-btn">Hotel</button>
+                            <button class="btn btn-outline-primary filter-btn">Resort</button>
+                            <button class="btn btn-outline-primary filter-btn">Villa</button>
+                            <button class="btn btn-outline-primary filter-btn">Apartment</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results -->
+            <div class="col-md-9">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h4>125 properties found</h4>
+                    <select class="form-select w-auto">
+                        <option>Sort by: Recommended</option>
+                        <option>Sort by: Price Low to High</option>
+                        <option>Sort by: Price High to Low</option>
+                        <option>Sort by: Rating</option>
+                    </select>
+                </div>
+
+                <div class="row" id="hotel-list">
+                    <!-- Hotel items will be rendered here by React -->
+                </div>
+
+                <nav aria-label="Search results pages">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#">Previous</a>
+                        </li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">Next</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div class="modal fade booking-modal" id="bookingModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Complete Your Booking</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="booking-modal-body">
+                    <!-- Booking form will be rendered here by React -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Stay</h5>
+                    <p>Find the perfect accommodation for your next trip.</p>
+                </div>
+                <div class="col-md-2">
+                    <h5>Company</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white text-decoration-none">About Us</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Careers</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2">
+                    <h5>Support</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white text-decoration-none">Help Center</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Contact Us</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Subscribe to Our Newsletter</h5>
+                    <div class="input-group mb-3">
+                        <input type="email" class="form-control" placeholder="Your email">
+                        <button class="btn btn-primary" type="button">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-4 bg-light">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2025 Stay. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-end">
+                   <a href="https://github.com/Praveenggouda" class="social-link"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/praveen-gouda-20a359263/" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://www.instagram.com/impraveengouda/" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="text/babel">
+        // Sample data for hotels
+        const hotelsData = [
+            {
+                id: 1,
+                name: "Grand Plaza Hotel",
+                image: "https://images.unsplash.com/photo-1564501049412-61c2a3083791?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400&q=80",
+                city: "New York",
+                price: 199,
+                rating: 4.5,
+                reviews: 1245,
+                tags: ["Free WiFi", "Swimming Pool", "Spa", "Restaurant"]
+            },
+            {
+                id: 2,
+                name: "Oceanview Resort",
+                image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400&q=80",
+                city: "Miami",
+                price: 299,
+                rating: 4.8,
+                reviews: 892,
+                tags: ["Beachfront", "Free Breakfast", "Pool", "Bar"]
+            },
+            {
+                id: 3,
+                name: "Mountain Retreat",
+                image: "https://images.unsplash.com/photo-1586375300773-8384e3e4916f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400&q=80",
+                city: "Denver",
+                price: 149,
+                rating: 4.2,
+                reviews: 567,
+                tags: ["Skiing", "Free Parking", "Fireplace", "Pet Friendly"]
+            },
+            {
+                id: 4,
+                name: "Urban Loft Apartments",
+                image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400&q=80",
+                city: "San Francisco",
+                price: 179,
+                rating: 4.6,
+                reviews: 783,
+                tags: ["City View", "Kitchen", "Free WiFi", "Modern"]
+            },
+            {
+                id: 5,
+                name: "Desert Oasis Spa Resort",
+                image: "https://images.unsplash.com/photo-1535827841776-24afc1e255ac?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400&q=80",
+                city: "Phoenix",
+                price: 349,
+                rating: 4.9,
+                reviews: 1023,
+                tags: ["Spa", "Luxury", "Pool", "Yoga Classes"]
+            },
+            {
+                id: 6,
+                name: "Historic Inn",
+                image: "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400&q=80",
+                city: "Boston",
+                price: 159,
+                rating: 4.3,
+                reviews: 456,
+                tags: ["Historic", "Charming", "Free Breakfast", "Central Location"]
+            }
+        ];
+
+        // Hotel Card Component
+        function HotelCard({ hotel, onBookNow }) {
+            return (
+                <div className="col-md-6 col-lg-4">
+                    <div className="card h-100">
+                        <img src={hotel.image} className="card-img-top" alt={hotel.name} />
+                        <div className="card-body">
+                            <div className="d-flex justify-content-between align-items-start mb-2">
+                                <h5 className="card-title">{hotel.name}</h5>
+                                <span className="price">${hotel.price}/night</span>
+                            </div>
+                            <p className="card-text">
+                                <i className="bi bi-geo-alt"></i> {hotel.city}
+                            </p>
+                            <div className="mb-2">
+                                <span className="rating">
+                                    {'★'.repeat(Math.floor(hotel.rating))}
+                                    {'☆'.repeat(5 - Math.floor(hotel.rating))}
+                                </span>
+                                <span className="ms-1">({hotel.reviews})</span>
+                            </div>
+                            <div className="mb-3">
+                                {hotel.tags.slice(0, 3).map((tag, index) => (
+                                    <span key={index} className="tag">{tag}</span>
+                                ))}
+                            </div>
+                            <button className="btn btn-primary w-100" onClick={() => onBookNow(hotel)}>
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        // Booking Form Component
+        function BookingForm({ hotel }) {
+            const [selectedDate, setSelectedDate] = React.useState('');
+            const [selectedTime, setSelectedTime] = React.useState('');
+            
+            const timeSlots = ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00'];
+            
+            const handleGeneratePDF = () => {
+                alert(`PDF receipt would be generated for booking at ${hotel.name} on ${selectedDate} at ${selectedTime}`);
+                // In a real app, we would use jsPDF here to generate the receipt
+            };
+            
+            return (
+                <div>
+                    <div className="row">
+                        <div className="col-md-6">
+                            <img src={hotel.image} className="img-fluid rounded" alt={hotel.name} />
+                        </div>
+                        <div className="col-md-6">
+                            <h4>{hotel.name}</h4>
+                            <p><i className="bi bi-geo-alt"></i> {hotel.city}</p>
+                            <p className="price">${hotel.price}/night</p>
+                            <div className="rating mb-3">
+                                {'★'.repeat(Math.floor(hotel.rating))}
+                                {'☆'.repeat(5 - Math.floor(hotel.rating))}
+                                <span className="ms-1">({hotel.reviews} reviews)</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <hr />
+                    
+                    <h5 className="mb-3">Booking Details</h5>
+                    <div className="row">
+                        <div className="col-md-6">
+                            <div className="mb-3">
+                                <label className="form-label">Check-in Date</label>
+                                <input 
+                                    type="date" 
+                                    className="form-control" 
+                                    value={selectedDate}
+                                    onChange={(e) => setSelectedDate(e.target.value)}
+                                />
+                            </div>
+                        </div>
+                        <div className="col-md-6">
+                            <div className="mb-3">
+                                <label className="form-label">Check-out Date</label>
+                                <input type="date" className="form-control" />
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div className="mb-3">
+                        <label className="form-label">Time Slot</label>
+                        <div className="d-flex flex-wrap">
+                            {timeSlots.map((time, index) => (
+                                <div 
+                                    key={index} 
+                                    className={`time-slot ${selectedTime === time ? 'selected' : ''}`}
+                                    onClick={() => setSelectedTime(time)}
+                                >
+                                    {time}
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                    
+                    <div className="row">
+                        <div className="col-md-6">
+                            <div className="mb-3">
+                                <label className="form-label">Adults</label>
+                                <select className="form-select">
+                                    <option>1</option>
+                                    <option>2</option>
+                                    <option>3</option>
+                                    <option>4</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div className="col-md-6">
+                            <div className="mb-3">
+                                <label className="form-label">Children</label>
+                                <select className="form-select">
+                                    <option>0</option>
+                                    <option>1</option>
+                                    <option>2</option>
+                                    <option>3</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div className="mb-3">
+                        <label className="form-label">Special Requests</label>
+                        <textarea className="form-control" rows="3"></textarea>
+                    </div>
+                    
+                    <hr />
+                    
+                    <div className="d-flex justify-content-between">
+                        <button className="btn btn-outline-secondary" data-bs-dismiss="modal">
+                            Cancel
+                        </button>
+                        <button className="btn btn-primary" onClick={handleGeneratePDF}>
+                            Confirm Booking & Generate Receipt
+                        </button>
+                    </div>
+                </div>
+            );
+        }
+
+        // Main App Component
+        function App() {
+            const [hotels, setHotels] = React.useState(hotelsData);
+            const [selectedHotel, setSelectedHotel] = React.useState(null);
+            
+            const handleBookNow = (hotel) => {
+                setSelectedHotel(hotel);
+                // In a real app, we would show the modal here
+                alert(`Booking modal would open for ${hotel.name}`);
+            };
+            
+            return (
+                <div className="row">
+                    {hotels.map(hotel => (
+                        <HotelCard 
+                            key={hotel.id} 
+                            hotel={hotel} 
+                            onBookNow={handleBookNow}
+                        />
+                    ))}
+                </div>
+            );
+        }
+
+        // Render the App component
+        ReactDOM.render(<App />, document.getElementById('hotel-list'));
+        
+        // For demonstration purposes, we'll also render the booking form if needed
+        if (document.getElementById('booking-modal-body')) {
+            ReactDOM.render(
+                <BookingForm hotel={hotelsData[0]} />, 
+                document.getElementById('booking-modal-body')
+            );
+        }
+    </script>
+</body>
+</html>
